@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!--
+    The clean4win icon: a waste bin, in the dark blue of the other icons of
+    the series, with an orange lid. No backdrop, on a 16 unit grid, so that
+    it stays readable at 16 px. Rendered to PNG by tools/genicon.
+  -->
+  <!-- the lid and its handle -->
+  <path d="M96 16 L160 16 L160 48 L144 48 L144 32 L112 32 L112 48 L96 48 Z" fill="#F29A0C"/>
+  <rect x="16" y="48" width="224" height="32" rx="8" fill="#F29A0C"/>
+  <!-- the bin, with three grooves -->
+  <path d="M40 96 L216 96 L200 232 Q198 240 190 240 L66 240 Q58 240 56 232 Z" fill="#0B4F9E"/>
+  <rect x="80" y="128" width="16" height="80" fill="#8AD4FB"/>
+  <rect x="120" y="128" width="16" height="80" fill="#8AD4FB"/>
+  <rect x="160" y="128" width="16" height="80" fill="#8AD4FB"/>
+</svg>
