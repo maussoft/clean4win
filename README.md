@@ -83,6 +83,12 @@ Maussoft B.V. To check, right-click the file in Explorer, choose Properties
 and open the "Digital Signatures" tab. SmartScreen may warn about a new
 release until enough people have downloaded it ("More info", "Run anyway").
 
+## Data
+
+clean4win keeps no log. When you record a problem in bugs4win, clean4win sends to
+it what you do and what it does, with pictures of its windows, until you stop the
+recording. What you type in password boxes is left out.
+
 ## Build (on Linux)
 
 Install the tools once:

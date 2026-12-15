@@ -16,6 +16,8 @@ import (
 	"runtime/debug"
 	"strings"
 
+	"github.com/maussoft/clean4win/internal/diag"
+	"github.com/maussoft/clean4win/internal/trust"
 	"github.com/maussoft/clean4win/internal/ui"
 	"github.com/rodrigocfd/windigo/co"
 	wui "github.com/rodrigocfd/windigo/ui"
@@ -38,8 +40,12 @@ func main() {
 	}
 
 	runtime.LockOSThread() // the Win32 GUI is single-threaded
+	if !demo {
+		diag.Start("clean4win", version, trust.Verify)
+	}
 	defer func() {
 		if r := recover(); r != nil {
+			diag.Crash(r, debug.Stack())
 			wui.MsgError(nil, "clean4win", "clean4win crashed", fmt.Sprintf("%v\n\n%s", r, debug.Stack()))
 			os.Exit(2)
 		}
@@ -47,5 +53,5 @@ func main() {
 	win.CoInitializeEx(co.COINIT_APARTMENTTHREADED | co.COINIT_DISABLE_OLE1DDE)
 	defer win.CoUninitialize()
 
-	os.Exit(ui.Run(version, demo))
+	diag.Exit(ui.Run(version, demo))
 }

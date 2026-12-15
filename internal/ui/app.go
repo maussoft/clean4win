@@ -8,6 +8,7 @@ package ui
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -288,6 +289,7 @@ func (a *App) listApps() {
 			a.listing = false
 			if err != nil {
 				a.count.Hwnd().SetWindowText("")
+				slog.Error("Cannot list the apps of Windows", "text", err.Error())
 				ui.MsgError(a.wnd, appName, "Cannot list the apps of Windows", err.Error())
 			} else {
 				a.listed = true
